@@ -1,0 +1,235 @@
+/* TYPOGRAPHY */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* DESIGN PALLETES */
+:root {
+  /* Border Radius Variables*/
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* Dynamic Variable Default Value. */
+  --dynamic-blob-1: #ff7698; 
+  --dynamic-blob-2: #9972e3; 
+  --dynamic-blob-3: #8aafd9; 
+}
+
+/* LIGHT MODE (DEFAULT) */
+body.theme-light {
+  --bg-canvas: #FAFAFA; 
+  
+  --bg-surface: rgba(255, 255, 255, 0.35);
+  --bg-hover: rgba(255, 255, 255, 0.5);
+  
+  --border-subtle: rgba(229, 229, 229, 0.5);
+  --border-focus: rgba(212, 212, 212, 0.8);
+  
+  --text-primary: #171717; /* High contrast, not harsh black */
+  --text-secondary: #737373; /* Muted label gray */
+  --accent: #000000;
+
+  --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+/* DARK MODE (TOGGLEABLE - Deep Neutral) */
+body.theme-dark {
+  /* Base background */
+  --bg-canvas: #121212; /* Original True Neutral Dark */
+  
+  --bg-surface: rgba(30, 30, 30, 0.35);
+  --bg-hover: rgba(42, 42, 42, 0.85);
+  
+  --border-subtle: rgba(51, 51, 51, 0.5);
+  --border-focus: rgba(85, 85, 85, 0.8);
+  
+  --text-primary: #EDEDED; 
+  --text-secondary: #A1A1AA; 
+  --accent: #FFFFFF;
+
+  --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Clean UI defaults for buttons and links */
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; }
+
+/* BACKGROUND ENGINE */
+/* A container to keep the dynamic background fixed behind all UI elements */
+#dreamy-studio-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -100; /* Terbelakang dari yang terbelakang */
+  overflow: hidden;
+  /* Base color for light/dark mode */
+  background: var(--bg-canvas);
+  pointer-events: none;
+}
+
+/* Base style for the moving color blobs */
+#dreamy-studio-bg .blob {
+  position: absolute;
+  width: 50vmax; /* Relative to max viewport dimension for coverage */
+  height: 50vmax;
+  border-radius: 50%;
+  opacity: 0.6; /* Keeps it subtle and neutral */
+  
+  /* The "Dreamy" core—heavy blur makes them soft and indistinct */
+  filter: blur(100px); 
+  mix-blend-mode: multiply; /* Helps the colors merge beautifully */
+  transition: background-color 1s ease; /* Smooth transition when colors change */
+}
+
+/* Dark mode adjustment */
+body.theme-dark #dreamy-studio-bg .blob {
+  mix-blend-mode: soft-light;
+  opacity: 0.1;
+}
+
+/* Blob Positions & Animations */
+#dreamy-studio-bg .blob-1 {
+  background-color: var(--dynamic-blob-1); 
+  top: -10vmax;
+  left: -10vmax;
+  animation: move-dreamy-slow 20s ease-in-out infinite alternate;
+}
+
+#dreamy-studio-bg .blob-2 {
+  background-color: var(--dynamic-blob-2); 
+  bottom: -15vmax;
+  right: -10vmax;
+  animation: move-dreamy-slow 15s ease-in-out infinite alternate-reverse;
+}
+
+#dreamy-studio-bg .blob-3 {
+  background-color: var(--dynamic-blob-3); 
+  bottom: -5vmax;
+  right: -10vmax;
+  animation: move-dreamy-slow 25s ease-in-out infinite alternate;
+}
+
+/* Texturing */
+#dreamy-studio-bg .noise-texture {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3%3E");
+  opacity: 0.03; /* Incredibly subtle noise */
+  mix-blend-mode: overlay;
+  z-index: 1; /* Puts texture *over* the color blobs */
+}
+
+/* Studio Movement Animations */
+@keyframes move-dreamy-slow {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(10vmax, -10vmax); }
+  100% { transform: translate(-5vmax, 15vmax); }
+}
+
+
+.floaty-glass-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
+  
+  /* This is the magic line: it blurs whatever is behind the component */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Smooth transition for hover effects */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.floaty-glass-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  background-color: var(--bg-hover);
+}
+
+
+.feature-split-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.feature-text-col {
+  flex: 1 1 400px;
+  text-align: left;
+}
+
+.feature-grid-col {
+  flex: 1 1 500px;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.hex-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Stagger the first column down slightly */
+.hex-column.staggered {
+  transform: translateY(3rem);
+}
+
+.hex-card {
+  width: 220px;
+  height: 250px;
+  /* Cuts the div into a pointy-topped hexagon */
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.hex-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Responsive adjustment for mobile */
+@media (max-width: 768px) {
+  .feature-grid-col {
+    flex-direction: column;
+  }
+  .hex-column.staggered {
+    transform: translateY(0);
+  }
+}
