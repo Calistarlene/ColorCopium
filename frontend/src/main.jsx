@@ -1,9 +1,13 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import React from 'react';
+import { PaletteProvider } from '../src/context/PalleteContext.jsx';
+import './index.css';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <React.StrictMode>
+    <PaletteProvider>
     <App />
-  </StrictMode>,
+    </PaletteProvider>
+  </React.StrictMode>,
 )

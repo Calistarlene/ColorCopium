@@ -1,5 +1,5 @@
-import Navbar from "./Navbar";
-import Background from "./Background";
+import Navbar from "./Navbar.jsx";
+import Background from "./Background.jsx";
 
 export default function Layout({ children, navVariant}) {
     return (
